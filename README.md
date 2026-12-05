@@ -11,7 +11,7 @@ CREATORCOLLAB is a Brand & Influencer Collaboration Management System that strea
   </a>
 </p>
 
-## 📸 Project Screenshots
+ Project Screenshots
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/a989faa1-f256-4b23-ae7d-900ac09be255" width="100%" alt="CREATORCOLLAB Screenshot 1"/>
