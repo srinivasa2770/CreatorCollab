@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CR_Budget</fullName>
+    <active>true</active>
+    <errorConditionFormula>proposed__c  &lt; 0</errorConditionFormula>
+    <errorMessage>Budget must be greater than zero</errorMessage>
+</ValidationRule>

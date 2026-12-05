@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign_Amount</fullName>
+    <active>true</active>
+    <errorConditionFormula>Aggreged__c  &lt; 0</errorConditionFormula>
+    <errorMessage>Enter the amount 0 or above</errorMessage>
+</ValidationRule>

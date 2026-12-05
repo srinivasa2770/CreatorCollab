@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campaign_compact_layout</fullName>
+    <fields>Name</fields>
+    <fields>Aggreged__c</fields>
+    <fields>Campaign_Status__c</fields>
+    <fields>End_Date__c</fields>
+    <label>Campaign compact layout</label>
+</CompactLayout>

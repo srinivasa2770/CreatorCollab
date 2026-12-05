@@ -1,0 +1,88 @@
+<template>
+  <div class="registration-page">
+    <div class="registration-card">
+      <div class="form-header">
+        <h1>Register your brand</h1>
+        <p>Tell us about your brand and get started with collaborations.</p>
+      </div>
+
+      <form onsubmit={handleSubmit}>
+        <lightning-input
+          label="Brand Name"
+          value={brandName}
+          data-field="brandName"
+          onchange={handleChange}
+          placeholder="Enter your brand name"
+          required
+        >
+        </lightning-input>
+
+        <lightning-input
+          type="email"
+          label="Email Address"
+          value={email}
+          data-field="email"
+          onchange={handleChange}
+          placeholder="Enter your email address"
+          required
+        >
+        </lightning-input>
+
+        <lightning-input
+          type="tel"
+          label="Phone Number"
+          value={phoneNumber}
+          data-field="phoneNumber"
+          onchange={handleChange}
+          placeholder="Enter your phone number"
+        >
+        </lightning-input>
+
+        <lightning-combobox
+          name="industry"
+          label="Industry"
+          value={industry}
+          options={industryOptions}
+          data-field="industry"
+          onchange={handleChange}
+          placeholder="Select your industry"
+          required
+        >
+        </lightning-combobox>
+
+        <lightning-input
+          type="url"
+          label="Website"
+          value={website}
+          data-field="website"
+          onchange={handleChange}
+          placeholder="https://www.example.com"
+        >
+        </lightning-input>
+
+        <lightning-textarea
+          label="Brand Description"
+          value={description}
+          data-field="description"
+          onchange={handleChange}
+          placeholder="Briefly describe your brand and products"
+        >
+        </lightning-textarea>
+
+        <div class="submit-section">
+          <button type="submit" class="submit-button" disabled={isSubmitting}>
+            {submitLabel}
+          </button>
+        </div>
+
+        <template lwc:if={message}>
+          <div class={messageClass} role={messageRole}>{message}</div>
+        </template>
+      </form>
+
+      <div class="form-footer">
+        Your information will be used to process your brand registration.
+      </div>
+    </div>
+  </div>
+</template>

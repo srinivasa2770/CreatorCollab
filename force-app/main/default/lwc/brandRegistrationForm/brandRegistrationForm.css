@@ -1,0 +1,115 @@
+.registration-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f3f6fc;
+  box-sizing: border-box;
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.1);
+  box-sizing: border-box;
+}
+
+.form-header {
+  margin-bottom: 32px;
+}
+
+.form-header h1 {
+  color: #172554;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+lightning-input,
+lightning-combobox,
+lightning-textarea {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.submit-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 7px;
+  background: #173b75;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-button:hover {
+  background: #102b56;
+}
+
+.submit-button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.form-message {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 7px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.form-message_success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.form-message_error {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.form-footer {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media screen and (max-width: 600px) {
+  .registration-page {
+    padding: 20px 12px;
+  }
+
+  .registration-card {
+    padding: 24px 18px;
+  }
+
+  .form-header h1 {
+    font-size: 25px;
+  }
+}

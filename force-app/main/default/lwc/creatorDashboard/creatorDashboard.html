@@ -1,0 +1,477 @@
+<template>
+  <div class="dashboard-shell">
+    <aside class="sidebar" aria-label="Creator dashboard navigation">
+      <div class="brand-lockup">
+        <span class="brand-mark">
+          <lightning-icon
+            icon-name="standard:people"
+            size="small"
+            alternative-text=""
+          >
+          </lightning-icon>
+        </span>
+        <span>
+          <span class="brand-name">Creator Collab</span>
+          <span class="brand-caption">PARTNER PORTAL</span>
+        </span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <p class="nav-heading">WORKSPACE</p>
+        <template for:each={workspaceItems} for:item="item">
+          <button
+            key={item.section}
+            class={item.className}
+            type="button"
+            data-section={item.section}
+            aria-current={item.ariaCurrent}
+            onclick={handleSectionChange}
+          >
+            <lightning-icon
+              icon-name={item.icon}
+              size="x-small"
+              alternative-text=""
+            >
+            </lightning-icon>
+            <span>{item.label}</span>
+          </button>
+        </template>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="footer-indicator" aria-hidden="true"></span>
+        <span>Creator workspace</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <div>
+          <h1>{viewHeading}</h1>
+          <p class="page-subtitle">{viewDescription}</p>
+        </div>
+        <button
+          class="refresh-button"
+          type="button"
+          aria-label="Refresh dashboard"
+          title="Refresh dashboard"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        >
+          <lightning-icon
+            icon-name="utility:refresh"
+            size="x-small"
+            alternative-text=""
+          >
+          </lightning-icon>
+        </button>
+      </header>
+
+      <template if:true={isLoading}>
+        <div class="loading-panel" role="status" aria-live="polite">
+          <lightning-spinner
+            alternative-text="Loading creator dashboard"
+            size="small"
+          >
+          </lightning-spinner>
+          <span>Loading your dashboard...</span>
+        </div>
+      </template>
+
+      <template if:true={errorMessage}>
+        <div class="error-panel" role="alert">
+          <lightning-icon
+            icon-name="utility:error"
+            size="small"
+            alternative-text=""
+          >
+          </lightning-icon>
+          <div class="error-copy">
+            <strong>We couldn't load your dashboard.</strong>
+            <span>{errorMessage}</span>
+          </div>
+          <lightning-button
+            label="Try again"
+            variant="neutral"
+            onclick={handleRefresh}
+            disabled={isLoading}
+          >
+          </lightning-button>
+        </div>
+      </template>
+
+      <template if:true={hasLoaded}>
+        <template if:true={isOverview}>
+          <section class="metrics-grid" aria-label="Dashboard metrics">
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_blue">
+                  <lightning-icon
+                    icon-name="standard:service_request"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">Total collaboration requests</span>
+              </div>
+              <p class="metric-value">{totalRequests}</p>
+              <p class="metric-caption">All requests you can access</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_violet">
+                  <lightning-icon
+                    icon-name="utility:inbox"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">New requests</span>
+              </div>
+              <p class="metric-value">{newRequests}</p>
+              <p class="metric-caption">Awaiting review</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_teal">
+                  <lightning-icon
+                    icon-name="standard:campaign"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">Active campaigns</span>
+              </div>
+              <p class="metric-value">{activeCampaigns}</p>
+              <p class="metric-caption">Currently in progress</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_green">
+                  <lightning-icon
+                    icon-name="utility:check"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">Completed campaigns</span>
+              </div>
+              <p class="metric-value">{completedCampaigns}</p>
+              <p class="metric-caption">Successfully completed</p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_amber">
+                  <lightning-icon
+                    icon-name="utility:money"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">Total payments received</span>
+              </div>
+              <p class="metric-value metric-value_currency">
+                <lightning-formatted-number
+                  value={totalPaymentsReceived}
+                  format-style="currency"
+                  currency-code={currencyIsoCode}
+                  maximum-fraction-digits="2"
+                >
+                </lightning-formatted-number>
+              </p>
+              <p class="metric-caption">
+                {receivedPaymentCount} payments received
+              </p>
+            </article>
+
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-icon metric-icon_rose">
+                  <lightning-icon
+                    icon-name="utility:clock"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <span class="metric-label">Pending payments</span>
+              </div>
+              <p class="metric-value metric-value_currency">
+                <lightning-formatted-number
+                  value={pendingPayments}
+                  format-style="currency"
+                  currency-code={currencyIsoCode}
+                  maximum-fraction-digits="2"
+                >
+                </lightning-formatted-number>
+              </p>
+              <p class="metric-caption">
+                {pendingPaymentCount} payments pending
+              </p>
+            </article>
+          </section>
+
+          <section class="content-grid" aria-label="Recent activity">
+            <article class="content-card">
+              <header class="card-header">
+                <div>
+                  <h2>Recent collaboration requests</h2>
+                  <p>Your latest partnership opportunities</p>
+                </div>
+                <button
+                  class="view-all-link"
+                  type="button"
+                  data-object-api-name="Collaboration_Request__c"
+                  onclick={handleObjectNavigation}
+                >
+                  View all
+                </button>
+              </header>
+
+              <template if:true={hasRecentRequests}>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Request</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template for:each={overviewRequests} for:item="request">
+                        <tr key={request.id}>
+                          <td>
+                            <button
+                              class="record-link"
+                              type="button"
+                              data-record-id={request.id}
+                              onclick={handleRecordNavigation}
+                            >
+                              {request.displayTitle}
+                            </button>
+                            <span class="row-subtitle">{request.name}</span>
+                          </td>
+                          <td>
+                            <span class={request.statusClass}>
+                              {request.status}
+                            </span>
+                          </td>
+                          <td class="date-cell">{request.displayDate}</td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+              <template if:false={hasRecentRequests}>
+                <div class="empty-state">
+                  <span class="empty-state-title">No requests yet</span>
+                  <span>New collaboration requests will appear here.</span>
+                </div>
+              </template>
+            </article>
+
+            <article class="content-card">
+              <header class="card-header">
+                <div>
+                  <h2>Recent campaigns</h2>
+                  <p>A quick look at your campaign activity</p>
+                </div>
+                <button
+                  class="view-all-link"
+                  type="button"
+                  data-object-api-name="Campaign__c"
+                  onclick={handleObjectNavigation}
+                >
+                  View all
+                </button>
+              </header>
+
+              <template if:true={hasRecentCampaigns}>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Campaign</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">End date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <template
+                        for:each={overviewCampaigns}
+                        for:item="campaign"
+                      >
+                        <tr key={campaign.id}>
+                          <td>
+                            <button
+                              class="record-link"
+                              type="button"
+                              data-record-id={campaign.id}
+                              onclick={handleRecordNavigation}
+                            >
+                              {campaign.name}
+                            </button>
+                            <span class="row-subtitle">
+                              Started {campaign.displayStartDate}
+                            </span>
+                          </td>
+                          <td>
+                            <span class={campaign.statusClass}>
+                              {campaign.status}
+                            </span>
+                          </td>
+                          <td class="date-cell">{campaign.displayEndDate}</td>
+                        </tr>
+                      </template>
+                    </tbody>
+                  </table>
+                </div>
+              </template>
+              <template if:false={hasRecentCampaigns}>
+                <div class="empty-state">
+                  <span class="empty-state-title">No campaigns yet</span>
+                  <span>Campaigns linked to your work will appear here.</span>
+                </div>
+              </template>
+            </article>
+          </section>
+
+          <section class="payment-card" aria-labelledby="payment-summary-title">
+            <div class="payment-summary-heading">
+              <span class="payment-summary-icon">
+                <lightning-icon
+                  icon-name="standard:currency"
+                  size="small"
+                  alternative-text=""
+                >
+                </lightning-icon>
+              </span>
+              <div>
+                <h2 id="payment-summary-title">Payment summary</h2>
+                <p>A clear view of your payment activity</p>
+              </div>
+              <button
+                class="view-all-link payment-view-all"
+                type="button"
+                data-object-api-name="Payment__c"
+                onclick={handleObjectNavigation}
+              >
+                View payments
+              </button>
+            </div>
+            <div class="payment-summary-grid">
+              <div class="payment-summary-item">
+                <span class="payment-summary-label">Received</span>
+                <strong>
+                  <lightning-formatted-number
+                    value={totalPaymentsReceived}
+                    format-style="currency"
+                    currency-code={currencyIsoCode}
+                    maximum-fraction-digits="2"
+                  >
+                  </lightning-formatted-number>
+                </strong>
+                <span class="payment-summary-count">
+                  {receivedPaymentCount} received
+                </span>
+              </div>
+              <div class="payment-summary-item">
+                <span class="payment-summary-label">Pending</span>
+                <strong>
+                  <lightning-formatted-number
+                    value={pendingPayments}
+                    format-style="currency"
+                    currency-code={currencyIsoCode}
+                    maximum-fraction-digits="2"
+                  >
+                  </lightning-formatted-number>
+                </strong>
+                <span class="payment-summary-count">
+                  {pendingPaymentCount} awaiting payment
+                </span>
+              </div>
+            </div>
+          </section>
+        </template>
+
+        <template if:false={isOverview}>
+          <section class="workspace-view content-card" aria-label={viewHeading}>
+            <header class="card-header workspace-card-header">
+              <div>
+                <h2>{viewHeading}</h2>
+                <p>{workspaceRecordCaption} · Latest records first</p>
+              </div>
+              <button
+                class="view-all-link"
+                type="button"
+                data-object-api-name={activeObjectApiName}
+                onclick={handleObjectNavigation}
+              >
+                Open in Salesforce
+              </button>
+            </header>
+
+            <template if:true={hasWorkspaceRecords}>
+              <div class="table-scroll">
+                <table class="data-table workspace-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Record</th>
+                      <th scope="col">Related to</th>
+                      <th scope="col">Details</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <template for:each={workspaceRecords} for:item="record">
+                      <tr key={record.id}>
+                        <td>
+                          <button
+                            class="record-link"
+                            type="button"
+                            data-record-id={record.id}
+                            onclick={handleRecordNavigation}
+                          >
+                            {record.displayTitle}
+                          </button>
+                        </td>
+                        <td>{record.relatedRecord}</td>
+                        <td>{record.details}</td>
+                        <td class="date-cell">{record.displayDate}</td>
+                        <td>
+                          <span class={record.statusClass}
+                            >{record.status}</span
+                          >
+                        </td>
+                        <td class="amount-cell">{record.amountLabel}</td>
+                      </tr>
+                    </template>
+                  </tbody>
+                </table>
+              </div>
+            </template>
+            <template if:false={hasWorkspaceRecords}>
+              <div class="empty-state">
+                <span class="empty-state-title">{emptyWorkspaceTitle}</span>
+                <span>{emptyWorkspaceMessage}</span>
+              </div>
+            </template>
+          </section>
+        </template>
+      </template>
+    </main>
+  </div>
+</template>
