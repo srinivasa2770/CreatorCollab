@@ -3,7 +3,7 @@
 CREATORCOLLAB is a Salesforce-powered Brand & Influencer Collaboration Management System that streamlines the entire collaboration lifecycle, from brand registration and collaboration requests to campaign tracking, deliverable management, contract handling, and payment tracking using Apex, Lightning Web Components (LWC), Salesforce Flows, and Experience Cloud.
 
 <p align="center">
-  <a href="(https://docs.google.com/document/d/1KDaPUmzh2P-Dy-SFF9VXuSQylwQOJe429gOvZy3-1rU/edit?usp=sharing)">
+  <a href="https://docs.google.com/document/d/1KDaPUmzh2P-Dy-SFF9VXuSQylwQOJe429gOvZy3-1rU/edit?usp=sharing">
     <img src="https://img.shields.io/badge/📄_View_Documentation-blue?style=for-the-badge" />
   </a>
   <a href="YOUR_DEMO_VIDEO_LINK">
