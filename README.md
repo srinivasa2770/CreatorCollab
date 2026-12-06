@@ -1,4 +1,4 @@
-# 🚀 CREATORCOLLAB – Brand & Influencer Collaboration Management System
+# 🚀 CREATORCOLLAB – Brand & Creator Collaboration Management System
 
 CREATORCOLLAB is a Brand & Creator Collaboration Management that streamlines the entire collaboration lifecycle, from brand registration and collaboration requests to campaign tracking, deliverable management, contract handling, and payment tracking using Apex, Lightning Web Components (LWC), Salesforce Flows, and Experience Cloud.
 
